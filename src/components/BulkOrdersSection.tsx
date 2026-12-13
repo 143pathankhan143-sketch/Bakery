@@ -24,7 +24,7 @@ export default function BulkOrdersSection() {
   }, [quantity, occasion, date, requirements])
 
   return (
-    <section id="bulk-orders" className="relative overflow-hidden py-20 sm:py-28" aria-labelledby="bulk-title">
+    <section id="bulk-orders" className="relative overflow-hidden py-20 sm:py-28 bg-cream/45 backdrop-blur-[2px]" aria-labelledby="bulk-title">
       <div className="container-x">
         <Reveal>
           <SectionHeader

@@ -54,7 +54,7 @@ export default function LocationSection() {
   const waLink = buildWhatsAppLink(WHATSAPP_ORDER_MESSAGE)
 
   return (
-    <section id="location" className="relative overflow-hidden py-20 sm:py-28" aria-labelledby="location-title">
+    <section id="location" className="relative overflow-hidden py-20 sm:py-28 bg-cream/45 backdrop-blur-[2px]" aria-labelledby="location-title">
       <div className="absolute left-[-10rem] bottom-0 w-[32rem] h-[32rem] blob bg-caramel/22" aria-hidden="true" />
 
       <div className="relative container-x">
