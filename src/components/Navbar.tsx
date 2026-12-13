@@ -5,7 +5,6 @@ import { useCart } from '../hooks/useCart'
 import { buildWhatsAppLink } from '../lib/whatsapp'
 
 const NAV_LINKS = [
-  { label: 'Custom Cake', href: '#custom-studio' },
   { label: 'Menu', href: '#menu' },
   { label: 'Bulk orders', href: '#bulk-orders' },
   { label: 'Offers', href: '#offers' },

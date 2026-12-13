@@ -1,6 +1,6 @@
 # Bangalore Iyengar Bakery
 
-A responsive React website for Bangalore Iyengar Bakery in Latur, Maharashtra. The site includes a custom-cake enquiry studio, menu/cart, WhatsApp ordering, a gallery of supplied bakery photos, and a bulk-order enquiry form.
+A responsive React website for Bangalore Iyengar Bakery in Latur, Maharashtra. The site includes a menu/cart, WhatsApp ordering, a gallery of supplied bakery photos, and a bulk-order enquiry form. The custom-cake studio is currently hidden from the site.
 
 ## Stack
 
