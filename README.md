@@ -39,6 +39,6 @@ The test runner starts and stops the Vite preview server automatically. The auto
 
 ## Business details and launch checks
 
-Verified business information is centralized in `src/data/business.ts`. Sample menu items have no confirmed prices. Before launch, the owner should confirm business details, menu/prices, photo publication permissions, production domain, and hosting configuration. See [Deployment](docs/DEPLOYMENT.md).
+Verified business information is centralized in `src/data/business.ts`. Sample menu items have no confirmed prices. Before launch, the owner should confirm business details, menu/prices, photo publication permissions, and hosting configuration. The current GitHub Pages URL is documented in [Deployment](docs/DEPLOYMENT.md); update metadata if a custom domain is chosen.
 
 The supplied cake photos are used in the gallery, and one supplied signboard photo appears in the hero. Please confirm permission to publish photos that may show personal celebration messages. Bulk order enquiries are not confirmed orders; the bakery confirms pricing, availability, and lead time directly.

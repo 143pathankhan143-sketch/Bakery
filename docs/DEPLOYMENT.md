@@ -1,29 +1,28 @@
 # Deployment and launch checklist
 
-## Build and test
+## GitHub Pages (project site)
 
-```bash
-npm ci
-npm test
-```
+This repository is configured to publish at `https://143pathankhan143-sketch.github.io/Bakery/`.
 
-`npm test` builds the static site, starts a local preview server, and runs browser smoke checks. GitHub Actions runs the same command on pushes and pull requests. The production output is `dist/`.
+- `.github/workflows/deploy-pages.yml` builds the project with Vite's base path set to `/Bakery/`, uploads `dist/`, and deploys when changes reach `main` (or when manually dispatched).
+- In GitHub, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions** if it is not already selected.
+- Once the deployment workflow succeeds, open its **Deploy** job and follow the `page_url` link. The first publish can take a few minutes.
+
+For local development, run `npm ci`, `npm run dev`, and `npm test`. `npm test` runs the normal root-path build and browser smoke checks; the deploy workflow builds with the Pages subpath.
 
 ## Before public launch
 
 - [ ] Confirm business name, address, phone, hours and current Google rating with the owner.
-- [ ] Replace sample product menu entries and add prices only after the bakery confirms them.
-- [ ] Confirm publication permission for all supplied cake and signboard photos. Some cake images contain personal celebration messages; remove or blur those if the customer has not approved publication.
-- [ ] Replace the placeholder production domain in `index.html` (canonical/social URLs), `public/sitemap.xml` and `public/robots.txt`. The correct domain was not provided, so these remain placeholders.
-- [ ] Verify the bulk enquiry copy and WhatsApp number with the owner. The form is an enquiry only and does not imply confirmed availability, minimum quantity, discounts or prices.
-- [ ] Deploy to the selected host and verify security headers, HTTPS, installability and offline behavior on the live domain.
+- [ ] Replace sample menu items and add prices only when confirmed by the bakery.
+- [ ] Confirm permission to publish the supplied cake/signboard photos. Public gallery versions blur names, personal cake messages and visible old price labels, but permission still needs owner confirmation.
+- [ ] If the owner supplies a custom domain, update canonical/social URLs, `public/sitemap.xml`, and `public/robots.txt` accordingly.
+- [ ] Verify the bulk enquiry copy and WhatsApp number with the owner. The form is an enquiry only; it makes no promise about minimum quantity, discounts, availability or prices.
+- [ ] After deployment, test HTTPS, image loading, PWA install and offline behavior.
 
-## Hosting and security headers
+## Hosting notes
 
-The site builds as a static Vite app. Netlify can publish `dist/`; `public/_headers` provides baseline headers and is copied into the build output. Configure equivalent headers on other hosts (for example, Vercel or GitHub Pages do not use Netlify's `_headers` file as-is).
-
-The configured Content Security Policy permits inline scripts/styles because the page includes JSON-LD and React inline styles, and allows Google Fonts. Before launch, test the policy in the browser console on the deployed site; tighten it (prefer a nonce/hash policy for inline script content) if the host/build setup supports that safely. Confirm `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, framing restrictions and HTTPS are present in actual response headers.
+`public/_headers` is Netlify-specific; GitHub Pages does not apply that file as response headers. Review the response headers available on the chosen host. The Content Security Policy in `_headers` allows inline styles/scripts for the existing JSON-LD and React inline styles; it should be tested and tightened where the host/build setup allows.
 
 ## Service worker / PWA
 
-`public/sw.js` caches the app shell and same-origin assets. It deletes only old caches prefixed `bi-bakery-`. Test first install, offline navigation and upgrade behavior on the chosen host. Service workers require HTTPS except on localhost.
+`public/sw.js` caches the app shell and same-origin assets and only cleans up old caches prefixed `bi-bakery-`. Test first install, offline navigation, and upgrade behavior on the published site. Service workers require HTTPS except on localhost.

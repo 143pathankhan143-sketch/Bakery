@@ -14,7 +14,7 @@ export const PRODUCTS: Product[] = [
     description: 'Freshly baked whole wheat loaf — soft inside, golden crunchy crust.',
     price: null,
     isSample: true,
-    image: '/images/products/whole-wheat-loaf.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/whole-wheat-loaf.jpg`,
     imageAlt: 'Whole wheat loaf (sample photography)',
   },
   {
@@ -24,7 +24,7 @@ export const PRODUCTS: Product[] = [
     description: 'Classic French-style baguette, lightly toasted with 3 diagonal scores.',
     price: null,
     isSample: true,
-    image: '/images/products/baguette.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/baguette.jpg`,
     imageAlt: 'Baguette (sample photography)',
   },
   {
@@ -34,7 +34,7 @@ export const PRODUCTS: Product[] = [
     description: 'Rich two-layer chocolate cake with glossy glaze, cherry on top.',
     price: null,
     isSample: true,
-    image: '/images/products/chocolate-cake.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/chocolate-cake.jpg`,
     imageAlt: 'Chocolate cake slice (sample photography)',
   },
   {
@@ -44,7 +44,7 @@ export const PRODUCTS: Product[] = [
     description: 'Generously choc-chipped, warm and chewy-soft, made to order.',
     price: null,
     isSample: true,
-    image: '/images/products/chocolate-chip-cookies.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/chocolate-chip-cookies.jpg`,
     imageAlt: 'Chocolate chip cookies (sample photography)',
   },
   {
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
     description: 'Flaky butter crescents — crisp outside, tender inside.',
     price: null,
     isSample: true,
-    image: '/images/products/butter-croissant.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/butter-croissant.jpg`,
     imageAlt: 'Butter croissants (sample photography)',
   },
   {
@@ -64,7 +64,7 @@ export const PRODUCTS: Product[] = [
     description: 'Star-shaped puff pastry, light and golden, made to order.',
     price: null,
     isSample: true,
-    image: '/images/products/star-puff.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/star-puff.jpg`,
     imageAlt: 'Star-shaped puff pastry (sample photography)',
   },
   {
@@ -74,7 +74,7 @@ export const PRODUCTS: Product[] = [
     description: 'Round, glazed tea biscuits with a crimped edge — the classic British sandwich cookie.',
     price: null,
     isSample: true,
-    image: '/images/products/cream-tea-biscuits.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/cream-tea-biscuits.jpg`,
     imageAlt: 'Cream tea biscuits (sample photography)',
   },
   {
@@ -84,7 +84,7 @@ export const PRODUCTS: Product[] = [
     description: 'Soft sweet buns with a glossy caramel glaze.',
     price: null,
     isSample: true,
-    image: '/images/products/caramel-sweet-buns.jpg',
+    image: `${import.meta.env.BASE_URL}images/products/caramel-sweet-buns.jpg`,
     imageAlt: 'Caramel sweet buns (sample photography)',
   },
 ]
