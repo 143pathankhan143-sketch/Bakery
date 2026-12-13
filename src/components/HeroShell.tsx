@@ -2,7 +2,6 @@ import { Star, Clock, ChefHat, ArrowDown } from 'lucide-react'
 import { BUSINESS, WHATSAPP_ORDER_MESSAGE } from '../data/business'
 import { buildWhatsAppLink } from '../lib/whatsapp'
 import Reveal from './Reveal'
-import CakeStudio from './CakeStudio'
 import { HeroParallax } from './HeroParallax'
 
 export default function HeroShell() {
@@ -24,26 +23,16 @@ export default function HeroShell() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.06} y={18}>
-            <img
-              src={`${import.meta.env.BASE_URL}images/bakery-sign.jpg`}
-              alt="Illuminated Bangalore Iyengar Bakery signboard, shared bakery photo"
-              className="mt-3 h-16 w-full max-w-sm rounded-xl border border-light-beige object-cover shadow-warm sm:h-20"
-              fetchPriority="high"
-            />
-          </Reveal>
-
           <Reveal delay={0.1} y={32}>
             <h1 className="display text-[2.5rem] sm:text-5xl lg:text-6xl leading-[1.02] mt-3">
-              Make Your Own
-              <br className="hidden sm:block" /> <span className="text-bakery-orange">Cake</span>
+              Fresh Bakes &
+              <br className="hidden sm:block" /> <span className="text-bakery-orange">Celebration Cakes</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.2} y={28}>
             <p className="mt-4 max-w-xl text-muted-brown text-sm sm:text-lg leading-relaxed">
-              Pick the flavour, size, frosting and toppings — we build it for you.
-              Every design is confirmed on WhatsApp before we bake.
+              Explore freshly baked favourites and celebration cakes. Message us to ask about the menu, prices and availability.
             </p>
           </Reveal>
 
@@ -62,8 +51,8 @@ export default function HeroShell() {
 
           <Reveal delay={0.38} y={24}>
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href="#custom-studio" className="btn btn-primary w-full sm:w-auto">
-                Build Your Cake
+              <a href="#menu" className="btn btn-primary w-full sm:w-auto">
+                Explore the Menu
                 <ArrowDown size={16} aria-hidden="true" />
               </a>
               <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full sm:w-auto">
@@ -76,8 +65,6 @@ export default function HeroShell() {
 
       <HeroParallax />
 
-      {/* the 3D studio */}
-      <CakeStudio />
     </section>
   )
 }
