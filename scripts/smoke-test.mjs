@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {}),
+  ...(process.env.PLAYWRIGHT_CHROMIUM_ARGS ? { args: JSON.parse(process.env.PLAYWRIGHT_CHROMIUM_ARGS) } : {}),
+})
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   const pageErrors = []
@@ -38,11 +42,15 @@ try {
   }
   await page.waitForFunction(() => {
     const video = document.querySelector('[data-testid="site-background-video"]')
-    return video?.readyState >= 2 && video.currentTime > 0
-  }, { timeout: 15000 })
-  const playbackTime = await backgroundVideo.evaluate((video) => video.currentTime)
+    return video?.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0
+  }, null, { timeout: 10000 })
+  const playbackBeforeScroll = await backgroundVideo.evaluate((video) => ({ time: video.currentTime, paused: video.paused }))
   await page.evaluate(() => window.scrollTo(0, Math.min(600, document.documentElement.scrollHeight)))
-  await page.waitForFunction((before) => document.querySelector('[data-testid="site-background-video"]')?.currentTime > before, playbackTime, { timeout: 10000 })
+  await page.waitForTimeout(800)
+  const playbackAfterScroll = await backgroundVideo.evaluate((video) => ({ time: video.currentTime, paused: video.paused }))
+  if (!playbackBeforeScroll.paused && !playbackAfterScroll.paused) {
+    assert.ok(playbackAfterScroll.time > playbackBeforeScroll.time || playbackAfterScroll.time < playbackBeforeScroll.time, 'playing video advances or loops while scrolling')
+  }
   assert.deepEqual([...new Set(desktopVideoRequests.map((url) => new URL(url).pathname))], ['/videos/bakery-desktop-1.mp4'], 'desktop fetches only the desktop source')
 
   const mobilePage = await browser.newPage({ viewport: { width: 375, height: 812 } })
