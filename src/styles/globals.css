@@ -46,6 +46,74 @@ body {
   overflow-x: hidden;
 }
 
+.scroll-video-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-cream);
+}
+
+.scroll-video-backdrop__video,
+.scroll-video-backdrop__poster,
+.scroll-video-backdrop__warmth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scroll-video-backdrop__video {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.scroll-video-backdrop__video.is-active {
+  opacity: 0.72;
+}
+
+.scroll-video-backdrop__poster {
+  background-position: center;
+  background-size: cover;
+}
+
+.scroll-video-backdrop__poster--mobile {
+  display: none;
+}
+
+.scroll-video-backdrop__warmth {
+  background: linear-gradient(135deg, rgba(255, 244, 227, 0.34), rgba(241, 223, 194, 0.3));
+}
+
+@media (max-width: 767px) {
+  .scroll-video-backdrop__video--desktop,
+  .scroll-video-backdrop__poster--desktop {
+    display: none;
+  }
+
+  .scroll-video-backdrop__video--mobile,
+  .scroll-video-backdrop__poster--mobile {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-video-backdrop__video {
+    display: none;
+  }
+
+  .scroll-video-backdrop__poster--desktop,
+  .scroll-video-backdrop__poster--mobile {
+    display: block;
+  }
+
+  .scroll-video-backdrop__warmth {
+    background: rgba(255, 244, 227, 0.68);
+  }
+}
+
 #main:focus {
   outline: none;
 }

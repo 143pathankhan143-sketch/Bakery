@@ -34,7 +34,7 @@ export default function GallerySection() {
   }, [selected])
 
   return (
-    <section id="gallery" className="relative py-20 sm:py-28 bg-soft-white" aria-labelledby="gallery-title">
+    <section id="gallery" className="relative py-20 sm:py-28 bg-soft-white/85 backdrop-blur-[2px]" aria-labelledby="gallery-title">
       <div className="container-x">
         <Reveal>
           <SectionHeader
