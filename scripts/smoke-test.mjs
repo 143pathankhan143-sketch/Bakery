@@ -6,6 +6,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
   const pageErrors = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
+  const desktopVideoRequests = []
+  page.on('request', (request) => { if (request.url().endsWith('.mp4')) desktopVideoRequests.push(request.url()) })
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 60000 })
   await page.locator('#gallery button').first().waitFor({ state: 'attached' })
   assert.match(await page.title(), /Bangalore Iyengar Bakery/)
@@ -13,13 +15,47 @@ try {
   assert.equal(await page.locator('#bulk-orders form').count(), 1, 'bulk enquiry form exists')
   assert.equal(await page.locator('#hero img[alt*="signboard"]').count(), 0, 'removed hero signboard stays hidden')
   assert.equal(await page.locator('#custom-studio').count(), 0, 'custom cake studio stays hidden')
-  assert.equal(await page.locator('[data-testid="scroll-video-backdrop"]').count(), 1, 'scroll video backdrop is mounted')
-  const desktopVideo = page.locator('.scroll-video-backdrop__video--desktop').first()
-  assert.equal(await desktopVideo.isVisible(), true, 'desktop footage is selected on desktop')
-  const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  assert.equal(await page.locator('[data-testid="scroll-video-backdrop"]').count(), 1, 'fixed video backdrop is mounted once for the whole site')
+  const backgroundVideo = page.locator('[data-testid="site-background-video"]')
+  await page.waitForFunction(() => {
+    const video = document.querySelector('[data-testid="site-background-video"]')
+    return video?.currentSrc.includes('bakery-desktop-1.mp4')
+  })
+  assert.equal(await backgroundVideo.getAttribute('autoplay'), '')
+  assert.equal(await backgroundVideo.getAttribute('muted'), '')
+  assert.equal(await backgroundVideo.getAttribute('loop'), '')
+  assert.equal(await backgroundVideo.getAttribute('playsinline'), '')
+  assert.equal(await backgroundVideo.getAttribute('preload'), 'metadata')
+  assert.equal(await backgroundVideo.evaluate((video) => getComputedStyle(video).objectFit), 'cover')
+  assert.equal(await page.locator('[data-testid="scroll-video-backdrop"]').evaluate((node) => getComputedStyle(node).position), 'fixed')
+  assert.equal(await page.locator('[data-testid="scroll-video-backdrop"]').evaluate((node) => getComputedStyle(node).pointerEvents), 'none')
+
+  for (const width of [768, 1366, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal overflow at ${width}px`)
+    assert.match(await backgroundVideo.evaluate((video) => video.currentSrc), /bakery-desktop-1\.mp4$/, `desktop source remains selected at ${width}px`)
+  }
+  await page.waitForFunction(() => {
+    const video = document.querySelector('[data-testid="site-background-video"]')
+    return video?.readyState >= 2 && video.currentTime > 0
+  }, { timeout: 15000 })
+  const playbackTime = await backgroundVideo.evaluate((video) => video.currentTime)
+  await page.evaluate(() => window.scrollTo(0, Math.min(600, document.documentElement.scrollHeight)))
+  await page.waitForFunction((before) => document.querySelector('[data-testid="site-background-video"]')?.currentTime > before, playbackTime, { timeout: 10000 })
+  assert.equal(desktopVideoRequests.length, 1, 'only one desktop video is requested on desktop')
+
+  const mobilePage = await browser.newPage({ viewport: { width: 375, height: 812 } })
+  const mobileVideoRequests = []
+  mobilePage.on('request', (request) => { if (request.url().endsWith('.mp4')) mobileVideoRequests.push(request.url()) })
   await mobilePage.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 60000 })
-  assert.equal(await mobilePage.locator('.scroll-video-backdrop__video--mobile').isVisible(), true, 'portrait footage is selected on mobile')
-  assert.equal(await mobilePage.locator('.scroll-video-backdrop__video--desktop').first().isVisible(), false, 'desktop footage is hidden on mobile')
+  const mobileVideo = mobilePage.locator('[data-testid="site-background-video"]')
+  await mobilePage.waitForFunction(() => document.querySelector('[data-testid="site-background-video"]')?.currentSrc.includes('bakery-mobile.mp4'))
+  for (const width of [375, 430]) {
+    await mobilePage.setViewportSize({ width, height: 844 })
+    assert.equal(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal overflow at ${width}px`)
+    assert.match(await mobileVideo.evaluate((video) => video.currentSrc), /bakery-mobile\.mp4$/, `portrait source remains selected at ${width}px`)
+  }
+  assert.equal(mobileVideoRequests.length, 1, 'only the portrait video is requested on mobile')
   await mobilePage.close()
 
   await page.locator('#gallery button').first().click()
