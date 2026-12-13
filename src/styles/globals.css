@@ -1,0 +1,343 @@
+/* ------------------------------------------------------------------
+   Bangalore Iyengar Bakery — global styles & component layer
+   Tailwind v4: primary utilities from "tailwindcss", themed tokens
+   from @theme in this file. Fonts load from Google Fonts (with
+   system fallbacks) so the site degrades gracefully offline.
+------------------------------------------------------------------ */
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF4E3;
+  --color-soft-white: #FFFCF6;
+  --color-chocolate: #4B2618;
+  --color-dark-chocolate: #30170F;
+  --color-muted-brown: #8B6651;
+  --color-caramel: #D99A45;
+  --color-bakery-orange: #C87539;
+  --color-light-beige: #EAD7BD;
+
+  --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
+  --font-body: "Jost", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  --shadow-warm: 0 10px 40px -12px rgba(75, 38, 24, 0.35);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-cream);
+  color: var(--color-chocolate);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--color-caramel);
+  color: var(--color-dark-chocolate);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-caramel);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-chocolate);
+  color: var(--color-soft-white);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+/* ---------- component layer ---------- */
+
+@layer components {
+  .container-x {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-muted-brown);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .kicker::before {
+    content: "";
+    display: inline-block;
+    width: 2rem;
+    height: 2px;
+    background: var(--color-caramel);
+    border-radius: 2px;
+  }
+  .kicker--center::before {
+    display: none;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-weight: 700;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+    will-change: transform;
+  }
+  .btn:active {
+    transform: scale(0.96);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn:hover,
+    .btn:active {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .btn-primary {
+    background: var(--color-chocolate);
+    color: var(--color-soft-white);
+    box-shadow: 0 10px 30px -10px rgba(75, 38, 24, 0.55);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: var(--color-dark-chocolate);
+    box-shadow: 0 16px 36px -12px rgba(48, 23, 15, 0.6);
+  }
+
+  .btn-accent {
+    background: var(--color-bakery-orange);
+    color: var(--color-dark-chocolate);
+    box-shadow: 0 10px 30px -10px rgba(200, 117, 57, 0.65);
+  }
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    background: var(--color-caramel);
+    box-shadow: 0 16px 36px -12px rgba(217, 154, 69, 0.7);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--color-chocolate);
+    border-color: var(--color-chocolate);
+  }
+  .btn-outline:hover {
+    background: var(--color-chocolate);
+    color: var(--color-soft-white);
+    transform: translateY(-2px);
+  }
+
+  .card-warm {
+    background: var(--color-soft-white);
+    border: 1px solid var(--color-light-beige);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 24px -14px rgba(75, 38, 24, 0.35);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .card-warm:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-warm);
+    border-color: var(--color-caramel);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-warm,
+    .card-warm:hover {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: var(--color-soft-white);
+    border: 1px solid var(--color-light-beige);
+    color: var(--color-chocolate);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    filter: blur(48px);
+  }
+}
+
+@keyframes cart-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.cart-pop {
+  animation: cart-pop 0.35s ease-out;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.gradient-shimmer {
+  background: linear-gradient(110deg, #D99A45 0%, #C87539 45%, #E8B96A 60%, #D99A45 100%);
+  background-size: 200% 100%;
+  animation: shimmer 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gradient-shimmer { animation: none; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow { animation: float-slow 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .float-slow { animation: none; }
+}
+
+/* ---------- custom cake studio ---------- */
+
+.studio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-light-beige);
+  background: var(--color-soft-white);
+  color: var(--color-chocolate);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+  user-select: none;
+}
+.studio-chip:hover {
+  border-color: var(--color-caramel);
+  transform: translateY(-1px);
+}
+.studio-chip[aria-pressed="true"] {
+  background: var(--color-chocolate);
+  border-color: var(--color-chocolate);
+  color: var(--color-soft-white);
+  box-shadow: 0 6px 18px -8px rgba(75, 38, 24, 0.55);
+}
+.studio-chip:active {
+  transform: scale(0.96);
+}
+
+.studio-input {
+  width: 100%;
+  border: 1.5px solid var(--color-light-beige);
+  background: var(--color-soft-white);
+  border-radius: 0.9rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.92rem;
+  color: var(--color-chocolate);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.studio-input::placeholder {
+  color: var(--color-muted-brown);
+  opacity: 0.7;
+}
+.studio-input:focus {
+  border-color: var(--color-caramel);
+  box-shadow: 0 0 0 3px rgba(217, 154, 69, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-chip,
+  .studio-chip:hover,
+  .studio-chip:active {
+    transform: none;
+    transition: none;
+  }
+}

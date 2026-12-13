@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#FFF4E3"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#4B2618" stroke-width="2.5"/>
+  <text x="32" y="30" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#4B2618" text-anchor="middle">BI</text>
+  <circle cx="32" cy="44" r="6" fill="#D99A45"/>
+  <rect x="10" y="40" width="44" height="2.5" fill="#C87539"/>
+</svg>
