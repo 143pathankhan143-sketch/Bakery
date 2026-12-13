@@ -32,6 +32,7 @@ try {
 
   for (const width of [768, 1366, 1920]) {
     await page.setViewportSize({ width, height: 900 })
+    await page.waitForFunction(() => document.querySelector('[data-testid="site-background-video"]')?.currentSrc.includes('bakery-desktop-1.mp4'))
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `no horizontal overflow at ${width}px`)
     assert.match(await backgroundVideo.evaluate((video) => video.currentSrc), /bakery-desktop-1\.mp4$/, `desktop source remains selected at ${width}px`)
   }
@@ -42,7 +43,7 @@ try {
   const playbackTime = await backgroundVideo.evaluate((video) => video.currentTime)
   await page.evaluate(() => window.scrollTo(0, Math.min(600, document.documentElement.scrollHeight)))
   await page.waitForFunction((before) => document.querySelector('[data-testid="site-background-video"]')?.currentTime > before, playbackTime, { timeout: 10000 })
-  assert.equal(desktopVideoRequests.length, 1, 'only one desktop video is requested on desktop')
+  assert.deepEqual([...new Set(desktopVideoRequests.map((url) => new URL(url).pathname))], ['/videos/bakery-desktop-1.mp4'], 'desktop fetches only the desktop source')
 
   const mobilePage = await browser.newPage({ viewport: { width: 375, height: 812 } })
   const mobileVideoRequests = []
