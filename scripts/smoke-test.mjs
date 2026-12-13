@@ -11,7 +11,8 @@ try {
   assert.match(await page.title(), /Bangalore Iyengar Bakery/)
   assert.equal(await page.locator('#gallery button').count(), 35, 'all supplied photos appear in the gallery')
   assert.equal(await page.locator('#bulk-orders form').count(), 1, 'bulk enquiry form exists')
-  assert.equal(await page.locator('#hero img[alt*="signboard"]').count(), 1, 'bakery signboard appears in hero')
+  assert.equal(await page.locator('#hero img[alt*="signboard"]').count(), 0, 'removed hero signboard stays hidden')
+  assert.equal(await page.locator('#custom-studio').count(), 0, 'custom cake studio stays hidden')
 
   await page.locator('#gallery button').first().click()
   const galleryDialog = page.locator('#gallery [role="dialog"]')
