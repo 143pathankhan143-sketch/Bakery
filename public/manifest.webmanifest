@@ -1,0 +1,20 @@
+{
+  "name": "Bangalore Iyengar Bakery",
+  "short_name": "BI Bakery",
+  "description": "Fresh bread, cakes, cookies, croissants & pastries — daily 6:30 AM to 10:30 PM in Latur, Maharashtra.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#4B2618",
+  "background_color": "#FFF4E3",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
