@@ -30,7 +30,7 @@ export default function ProductsSection() {
   ]
 
   return (
-    <section id="menu" className="relative overflow-hidden py-20 sm:py-28 bg-soft-white" aria-labelledby="menu-title">
+    <section id="menu" className="relative overflow-hidden py-20 sm:py-28 bg-soft-white/85 backdrop-blur-[2px]" aria-labelledby="menu-title">
       {/* decorative backdrop */}
       <div className="absolute top-10 right-[-10rem] w-[36rem] h-[36rem] blob bg-caramel/25" aria-hidden="true" />
 

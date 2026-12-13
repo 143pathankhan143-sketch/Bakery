@@ -30,7 +30,7 @@ const HIGHLIGHTS = [
 /** Why Choose Us — only claims backed by real business facts. */
 export default function WhyUsSection() {
   return (
-    <section id="why-us" className="relative py-20 sm:py-28 bg-soft-white" aria-labelledby="why-us-title">
+    <section id="why-us" className="relative py-20 sm:py-28 bg-soft-white/85 backdrop-blur-[2px]" aria-labelledby="why-us-title">
       <div className="container-x">
         <Reveal>
           <SectionHeader
