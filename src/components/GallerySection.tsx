@@ -5,7 +5,7 @@ import Reveal from './Reveal'
 
 const PHOTOS = Array.from({ length: 35 }, (_, index) => {
   const number = String(index + 1).padStart(2, '0')
-  return { src: `/images/gallery/cake-${number}.jpg`, title: `Custom celebration cake ${number}` }
+  return { src: `${import.meta.env.BASE_URL}images/gallery/cake-${number}.jpg`, title: `Custom celebration cake ${number}` }
 })
 
 /** Gallery of bakery cake photos supplied with the project; thumbnails are center-cropped. */

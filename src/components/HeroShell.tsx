@@ -26,7 +26,7 @@ export default function HeroShell() {
 
           <Reveal delay={0.06} y={18}>
             <img
-              src="/images/bakery-sign.jpg"
+              src={`${import.meta.env.BASE_URL}images/bakery-sign.jpg`}
               alt="Illuminated Bangalore Iyengar Bakery signboard, shared bakery photo"
               className="mt-3 h-16 w-full max-w-sm rounded-xl border border-light-beige object-cover shadow-warm sm:h-20"
               fetchPriority="high"

@@ -15,7 +15,7 @@
 
 1. **Confirm photo publication permission.** The supplied cake images included personal messages and old price stamps. Visible text has been blurred in the current working-tree JPG copies and optimized gallery crops. The repository is public, and earlier Git revisions may still contain the unredacted original uploads; removal from the current checkout does not erase public Git history. Confirm photo publication permission before launch.
 2. **Verify live security headers and CSP.** `public/_headers` is intended for Netlify. Other hosts require equivalent configuration. Test the deployed policy against JSON-LD, inline React styles, Google Fonts, WebGL and service-worker behavior. Tighten inline-script allowances where practical.
-3. **Set the production domain.** Canonical/social metadata, `public/sitemap.xml` and `public/robots.txt` still contain placeholders because no production domain was supplied.
+3. **Review the published URL.** Canonical/social metadata, `public/sitemap.xml` and `public/robots.txt` now target the repository's GitHub Pages URL. Update them if a custom domain is adopted.
 4. **Review business data and pricing.** Confirm phone, address, hours, ratings, menu, and any prices with the owner before launch. No production order or availability is guaranteed by this website.
 5. **Test PWA behavior on the chosen host.** Validate service-worker install, offline fallback, cache update, and upgrade behavior over HTTPS.
 
