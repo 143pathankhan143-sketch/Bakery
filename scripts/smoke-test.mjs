@@ -19,6 +19,7 @@ try {
   const popupPromise = page.waitForEvent('popup')
   await page.locator('#bulk-orders button[type="submit"]').click()
   const popup = await popupPromise
+  await popup.waitForURL(/^https:\/\/wa\.me\//, { timeout: 10000 })
   assert.match(popup.url(), /^https:\/\/wa\.me\//, 'bulk form opens WhatsApp enquiry')
   await popup.close()
   assert.deepEqual(pageErrors, [], `browser page errors: ${pageErrors.join('; ')}`)
