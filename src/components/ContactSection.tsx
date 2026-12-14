@@ -39,7 +39,7 @@ export default function ContactSection() {
   ]
 
   return (
-    <section id="contact" className="relative overflow-hidden py-20 sm:py-28 bg-soft-white/85 backdrop-blur-[2px]" aria-labelledby="contact-title">
+    <section id="contact" className="relative overflow-hidden py-20 sm:py-28 bg-soft-white" aria-labelledby="contact-title">
       <div className="absolute right-[-10rem] top-10 w-[28rem] h-[28rem] blob bg-bakery-orange/18" aria-hidden="true" />
 
       <div className="relative container-x">

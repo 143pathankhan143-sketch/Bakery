@@ -55,7 +55,7 @@ function BakeryStallIllustration() {
 /** About — warm, honest copy; no invented history. */
 export default function AboutSection() {
   return (
-    <section id="about" className="relative py-20 sm:py-28 bg-cream/45 backdrop-blur-[2px]" aria-labelledby="about-title">
+    <section id="about" className="relative py-20 sm:py-28" aria-labelledby="about-title">
       <div className="container-x">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>

@@ -19,11 +19,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request
-  // Let the browser serve native media and Range requests directly; caching a 206
-  // response can break video seeking/playback and retain incomplete media files.
-  if (request.method !== 'GET' || request.headers.has('range')) return
+  if (request.method !== 'GET') return
   const url = new URL(request.url)
-  if (/\.(?:mp4|webm|mov|m4v)$/i.test(url.pathname)) return
   if (url.origin !== self.location.origin) return
 
   if (request.mode === 'navigate') {
