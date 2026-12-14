@@ -29,7 +29,7 @@ export default function OffersSection() {
   const waLink = buildWhatsAppLink('Hi Bangalore Iyengar Bakery, do you have any special offers right now?')
 
   return (
-    <section id="offers" className="relative py-20 sm:py-28 overflow-hidden bg-cream/45 backdrop-blur-[2px]" aria-labelledby="offers-title">
+    <section id="offers" className="relative py-20 sm:py-28 overflow-hidden" aria-labelledby="offers-title">
       <div className="absolute left-[-14rem] top-1/2 h-[34rem] w-[34rem] blob bg-caramel/25" aria-hidden="true" />
 
       <div className="relative container-x">

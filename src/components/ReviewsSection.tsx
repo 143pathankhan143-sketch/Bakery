@@ -12,7 +12,7 @@ export default function ReviewsSection() {
   const waLink = buildWhatsAppLink(WHATSAPP_ORDER_MESSAGE)
 
   return (
-    <section id="reviews" className="relative overflow-hidden py-20 sm:py-28 bg-cream/45 backdrop-blur-[2px]" aria-labelledby="reviews-title">
+    <section id="reviews" className="relative overflow-hidden py-20 sm:py-28" aria-labelledby="reviews-title">
       <div className="absolute right-[-10rem] top-20 w-[30rem] h-[30rem] blob bg-bakery-orange/20" aria-hidden="true" />
 
       <div className="relative container-x text-center">
