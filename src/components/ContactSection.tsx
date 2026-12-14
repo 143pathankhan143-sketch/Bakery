@@ -39,7 +39,11 @@ export default function ContactSection() {
   ]
 
   return (
-    <section id="contact" className="relative overflow-hidden py-20 sm:py-28 bg-soft-white" aria-labelledby="contact-title">
+    <section
+      id="contact"
+      className="relative overflow-hidden py-20 sm:py-28 bg-soft-white"
+      aria-labelledby="contact-title"
+    >
       <div className="absolute right-[-10rem] top-10 w-[28rem] h-[28rem] blob bg-bakery-orange/18" aria-hidden="true" />
 
       <div className="relative container-x">
@@ -47,6 +51,7 @@ export default function ContactSection() {
           <SectionHeader
             kicker="Contact"
             title="Let's connect"
+            titleId="contact-title"
             subtitle="The best way to order is through a phone call, a walk-in, or WhatsApp — we're a small bakery, not a big chain."
           />
         </Reveal>

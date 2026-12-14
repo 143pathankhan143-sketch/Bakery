@@ -8,7 +8,12 @@ import { WHATSAPP_ORDER_MESSAGE } from '../data/business'
 /** Decorative schematic map — NOT a live Google Maps embed. */
 function SchematicMap() {
   return (
-    <svg viewBox="0 0 400 300" role="img" aria-label="Schematic illustration of the Latur area" className="w-full h-auto rounded-2xl">
+    <svg
+      viewBox="0 0 400 300"
+      role="img"
+      aria-label="Schematic illustration of the Latur area"
+      className="w-full h-auto rounded-2xl"
+    >
       <rect width="400" height="300" rx="16" fill="#F3E5CE" />
       {/* blocks */}
       <g fill="#E7D9BE">
@@ -27,23 +32,38 @@ function SchematicMap() {
       </g>
       {/* river */}
       <path d="M0 258 Q100 226 210 246 T400 238 L400 300 L0 300 Z" fill="#BFE0E4" opacity="0.85" />
-      <text x="205" y="288" textAnchor="middle" fontSize="11" fill="#5B8B94" fontWeight="600">Musi River (illustrative)</text>
+      <text x="205" y="288" textAnchor="middle" fontSize="11" fill="#5B8B94" fontWeight="600">
+        Musi River (illustrative)
+      </text>
       {/* pin */}
       <g transform="translate(150,140)">
         <g className="float-slow">
           <circle r="26" fill="#C87539" opacity="0.22" />
-          <path d="M0 -20 a13 13 0 0 1 13 13 c0 9 -13 20 -13 20 s-13 -11 -13 -20 a13 13 0 0 1 13 -13 z" fill="#C87539" stroke="#FFFCF6" strokeWidth="2.5" />
+          <path
+            d="M0 -20 a13 13 0 0 1 13 13 c0 9 -13 20 -13 20 s-13 -11 -13 -20 a13 13 0 0 1 13 -13 z"
+            fill="#C87539"
+            stroke="#FFFCF6"
+            strokeWidth="2.5"
+          />
           <circle cy="-8" r="4.5" fill="#FFFCF6" />
         </g>
       </g>
-      <text x="150" y="118" textAnchor="middle" fontSize="13" fontWeight="700" fill="#4B2618">Bangalore Iyengar Bakery</text>
-      <text x="150" y="182" textAnchor="middle" fontSize="9.5" fill="#8B6651">Ausa Road, Adarsh Nagar, Latur</text>
-      <text x="40" y="36" fontSize="11" fontWeight="700" fill="#C87539">Latur</text>
+      <text x="150" y="118" textAnchor="middle" fontSize="13" fontWeight="700" fill="#4B2618">
+        Bangalore Iyengar Bakery
+      </text>
+      <text x="150" y="182" textAnchor="middle" fontSize="9.5" fill="#8B6651">
+        Ausa Road, Adarsh Nagar, Latur
+      </text>
+      <text x="40" y="36" fontSize="11" fontWeight="700" fill="#C87539">
+        Latur
+      </text>
       {/* compass rose */}
       <g transform="translate(362,42)">
         <circle r="12" fill="#FFFCF6" stroke="#C87539" strokeWidth="1.6" />
         <path d="M0 -8 L4 4 L-4 4 Z" fill="#C87539" />
-        <text y="-16" textAnchor="middle" fontSize="8" fontWeight="800" fill="#4B2618">N</text>
+        <text y="-16" textAnchor="middle" fontSize="8" fontWeight="800" fill="#4B2618">
+          N
+        </text>
       </g>
     </svg>
   )
@@ -62,6 +82,7 @@ export default function LocationSection() {
           <SectionHeader
             kicker="Visit"
             title="Find us in Latur"
+            titleId="location-title"
             subtitle="Right on Ausa Road — walk in, order at the counter or on WhatsApp."
           />
         </Reveal>
@@ -88,7 +109,7 @@ export default function LocationSection() {
                   <p className="mt-1.5 text-muted-brown">
                     {BUSINESS.hours.days} · {BUSINESS.hours.openHour} – {BUSINESS.hours.closeHour}
                   </p>
-                  <p className="text-sm text-muted-brown/80">{BUSINESS.weeklyHoursApproximate}</p>
+                  <p className="text-sm text-muted-brown">{BUSINESS.weeklyHoursApproximate}</p>
                 </div>
               </div>
 
@@ -113,7 +134,7 @@ export default function LocationSection() {
           <Reveal delay={0.15}>
             <div className="card-warm p-5 h-full">
               <SchematicMap />
-              <p className="mt-3 text-center text-[0.66rem] uppercase tracking-[0.22em] text-muted-brown/70 italic">
+              <p className="mt-3 text-center text-[0.66rem] uppercase tracking-[0.22em] text-muted-brown italic">
                 Illustrative — use Google Maps for precise directions
               </p>
             </div>

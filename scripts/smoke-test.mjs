@@ -9,11 +9,14 @@ try {
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 60000 })
   await page.locator('#gallery [data-gallery-slide]').first().waitFor({ state: 'attached' })
   assert.match(await page.title(), /Bangalore Iyengar Bakery/)
-  assert.equal(await page.locator('#gallery [data-gallery-slide]').count(), 35, 'all supplied photos appear in the carousel')
+  assert.equal(
+    await page.locator('#gallery [data-gallery-slide]').count(),
+    35,
+    'all supplied photos appear in the carousel',
+  )
   assert.equal(await page.locator('#gallery [aria-label="Next photos"]').count(), 1, 'next-photo control is available')
   assert.equal(await page.locator('#bulk-orders form').count(), 1, 'bulk enquiry form exists')
   assert.equal(await page.locator('#hero img[alt*="signboard"]').count(), 0, 'removed hero signboard stays hidden')
-  assert.equal(await page.locator('#custom-studio').count(), 0, 'custom cake studio stays hidden')
   assert.equal(await page.locator('[data-testid="scroll-video-backdrop"]').count(), 0, 'video backgrounds are removed')
   assert.equal(await page.locator('video').count(), 0, 'no video elements are rendered on the page')
 

@@ -35,14 +35,7 @@ export interface BusinessInfo {
   weeklyNotes?: string
 }
 
-export type ProductCategory =
-  | 'bread'
-  | 'cakes'
-  | 'cookies'
-  | 'pastries'
-  | 'puffs'
-  | 'biscuits'
-  | 'snacks'
+export type ProductCategory = 'bread' | 'cakes' | 'cookies' | 'pastries' | 'puffs' | 'biscuits' | 'snacks'
 
 export interface Product {
   id: string

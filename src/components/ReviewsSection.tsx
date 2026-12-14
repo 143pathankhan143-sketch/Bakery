@@ -20,6 +20,7 @@ export default function ReviewsSection() {
           <SectionHeader
             kicker="Reviews"
             title="What people say"
+            titleId="reviews-title"
             subtitle="The bakery's rating comes from its Google listing — we don't quote reviews or invent testimonials."
           />
         </Reveal>
@@ -44,7 +45,8 @@ export default function ReviewsSection() {
               {BUSINESS.rating.reviews} Google reviews
             </p>
             <p className="mt-4 text-sm text-muted-brown leading-relaxed">
-              We show the verified rating and link straight to the source — Google Maps — so you can read the real reviews yourself. No copies, no invented quotes.
+              We show the verified rating and link straight to the source — Google Maps — so you can read the real
+              reviews yourself. No copies, no invented quotes.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary !py-3">
@@ -60,7 +62,7 @@ export default function ReviewsSection() {
         </Reveal>
 
         <Reveal delay={0.25}>
-          <p className="mt-8 text-[0.72rem] uppercase tracking-[0.2em] text-muted-brown/70">
+          <p className="mt-8 text-[0.72rem] uppercase tracking-[0.2em] text-muted-brown">
             Reviews link to the official Google listing — not from this site
           </p>
         </Reveal>

@@ -1,4 +1,8 @@
-/* Bangalore Iyengar Bakery — base-path aware, app-scoped offline cache. */
+/* Bangalore Iyengar Bakery — base-path aware, app-scoped offline cache.
+   The shell cache marker below is stamped with a build-derived hash by the
+   Vite build (see serviceWorkerCacheVersion in vite.config.ts), so every
+   deploy gets a fresh cache name and the activate handler evicts the old
+   one — including stale hashed assets from previous deploys. */
 const CACHE_PREFIX = 'bi-bakery-'
 const CACHE = `${CACHE_PREFIX}shell-v3`
 const SHELL = ['./', './manifest.webmanifest', './favicon.svg'].map(

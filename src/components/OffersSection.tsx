@@ -37,6 +37,7 @@ export default function OffersSection() {
           <SectionHeader
             kicker="Special days"
             title="Special Offers"
+            titleId="offers-title"
             subtitle="The bakery hasn't published confirmed offers yet — these cards are intentionally empty badges. The ask: a quick WhatsApp message when the offers go live."
           />
         </Reveal>
@@ -65,7 +66,7 @@ export default function OffersSection() {
                 </span>
                 <h3 className="display mt-2 text-2xl text-chocolate">{card.title}</h3>
                 <p className="mt-2.5 text-muted-brown leading-relaxed text-sm flex-1">{card.description}</p>
-                <p className="mt-4 text-[0.68rem] uppercase tracking-[0.18em] text-muted-brown/70">
+                <p className="mt-4 text-[0.68rem] uppercase tracking-[0.18em] text-muted-brown">
                   Add real offer details here
                 </p>
               </article>
@@ -75,7 +76,12 @@ export default function OffersSection() {
 
         <Reveal delay={0.22}>
           <p className="mt-10 text-center">
-            <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline !py-2.5 text-sm inline-flex">
+            <a
+              href={waLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline !py-2.5 text-sm inline-flex"
+            >
               <MessageCircle size={16} aria-hidden="true" />
               Ask about current offers on WhatsApp
             </a>

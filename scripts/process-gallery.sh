@@ -1,18 +1,37 @@
 #!/usr/bin/env bash
-# Generate square web gallery crops from the supplied top-level JPGs and redact visible names,
-# personal cake messages and old price overlays in the gallery output.
+# Regenerate the square gallery crops from the raw bakery photos.
+#
+# Requirements: ImageMagick (the `convert` command).
+#
+# Inputs:  photos-raw/IMG_*.jpg — original photos, kept OUT of git (ignored via
+#          .gitignore). This script never modifies them.
+# Outputs: public/images/gallery/cake-NN.jpg — the canonical, redacted crops
+#          that ship with the site. Re-running this script replaces them.
+#
+# Redaction rectangles below are indexed to the alphabetically sorted raw
+# sequence, so only add or remove raw photos with care.
 set -euo pipefail
+shopt -s nullglob
+
+sources=(photos-raw/IMG_*.jpg)
+if ((${#sources[@]} == 0)); then
+  echo "error: no raw photos found at photos-raw/IMG_*.jpg" >&2
+  echo "Raw photos are not stored in git; place them there to regenerate the gallery." >&2
+  exit 1
+fi
+
 mkdir -p public/images/gallery
 i=0
-for source in IMG_*.jpg; do
+for source in "${sources[@]}"; do
   ((i+=1))
   target="public/images/gallery/cake-$(printf '%02d' "$i").jpg"
   convert "$source" -auto-orient -strip -resize '1000x1000^' -gravity center -extent 1000x1000 \
     -quality 84 "$target"
 done
 
-# Blur opaque, generously padded rectangles in the final square crops. Indexes match
-# the alphabetically sorted IMG_*.jpg sequence; original files are left untouched.
+# Blur opaque, generously padded rectangles in the square crops to hide visible
+# names, personal cake messages and old price overlays. Only the gallery
+# outputs are rewritten — raw photos in photos-raw/ stay untouched.
 redact() {
   local file="$1"; shift
   local args=()

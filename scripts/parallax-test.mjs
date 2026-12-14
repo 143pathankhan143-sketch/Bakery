@@ -9,7 +9,6 @@ await page.waitForTimeout(2500)
 await page.evaluate(() => window.scrollTo({ top: 700, behavior: 'instant' }))
 await page.waitForTimeout(800)
 const hidden = await page.evaluate(() => {
-  const reveals = [...document.querySelectorAll('#menu .reveal-test, #about article, #why-us article, #offers article')]
   return { count: document.querySelectorAll('#menu article, #why-us article, #offers article').length }
 })
 console.log('cards rendered on scroll:', JSON.stringify(hidden))

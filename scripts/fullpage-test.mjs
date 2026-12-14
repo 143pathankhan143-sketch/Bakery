@@ -7,7 +7,9 @@ await page.goto('http://localhost:4173/', { waitUntil: 'load', timeout: 60000 })
 await page.waitForTimeout(2500)
 
 // capture top-level anchor list
-const anchors = await page.evaluate(() => [...document.querySelectorAll('header nav a[href^="#"], footer a[href^="#"]')].map((a) => a.getAttribute('href')))
+const anchors = await page.evaluate(() =>
+  [...document.querySelectorAll('header nav a[href^="#"], footer a[href^="#"]')].map((a) => a.getAttribute('href')),
+)
 const unique = [...new Set(anchors)]
 const missing = []
 for (const a of unique) {
@@ -25,13 +27,24 @@ for (const sel of ['#offers', '#why-us', '#reviews', '#gallery', '#location', '#
 console.log('page errors:', errors.length ? errors : 'NONE')
 
 // scroll + screenshots of key sections
-for (const [name, sel] of [['offers', '#offers'], ['about', '#about'], ['reviews', '#reviews'], ['location', '#location'], ['contact', '#contact']]) {
-  await page.evaluate((s) => window.scrollTo({ top: document.querySelector(s).offsetTop - 90, behavior: 'instant' }), sel)
+for (const [name, sel] of [
+  ['offers', '#offers'],
+  ['about', '#about'],
+  ['reviews', '#reviews'],
+  ['location', '#location'],
+  ['contact', '#contact'],
+]) {
+  await page.evaluate(
+    (s) => window.scrollTo({ top: document.querySelector(s).offsetTop - 90, behavior: 'instant' }),
+    sel,
+  )
   await page.waitForTimeout(1500)
   await page.screenshot({ path: `/tmp/shot-${name}.png` })
 }
 // gallery lightbox
-await page.evaluate(() => window.scrollTo({ top: document.querySelector('#gallery').offsetTop - 90, behavior: 'instant' }))
+await page.evaluate(() =>
+  window.scrollTo({ top: document.querySelector('#gallery').offsetTop - 90, behavior: 'instant' }),
+)
 await page.waitForTimeout(1200)
 await page.locator('#gallery button').first().click()
 await page.waitForTimeout(600)
