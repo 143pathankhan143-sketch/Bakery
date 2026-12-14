@@ -1,6 +1,6 @@
 /* Bangalore Iyengar Bakery — base-path aware, app-scoped offline cache. */
 const CACHE_PREFIX = 'bi-bakery-'
-const CACHE = `${CACHE_PREFIX}shell-v2`
+const CACHE = `${CACHE_PREFIX}shell-v3`
 const SHELL = ['./', './manifest.webmanifest', './favicon.svg'].map(
   (path) => new URL(path, self.registration.scope).href,
 )
