@@ -65,7 +65,8 @@ export default function Navbar() {
       }`}
     >
       <nav className="container-x flex items-center justify-between gap-4 py-3" aria-label="Primary">
-        <a href="#hero" className="flex items-center gap-2.5 group" aria-label={`${BUSINESS.name} — home`}>
+        {/* No aria-label: the accessible name comes from the visible brand text. */}
+        <a href="#hero" className="flex items-center gap-2.5 group">
           <span className="grid place-items-center w-10 h-10 rounded-xl bg-chocolate text-cream font-display font-bold text-base shadow-warm">
             BI
           </span>

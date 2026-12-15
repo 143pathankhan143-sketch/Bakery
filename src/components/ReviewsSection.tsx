@@ -27,7 +27,7 @@ export default function ReviewsSection() {
 
         <Reveal delay={0.15}>
           <div className="mx-auto mt-12 max-w-xl card-warm p-8 sm:p-10 text-center">
-            <div className="flex items-center justify-center gap-1.5" aria-label={`${value} out of 5 stars`}>
+            <div className="flex items-center justify-center gap-1.5" role="img" aria-label={`${value} out of 5 stars`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}

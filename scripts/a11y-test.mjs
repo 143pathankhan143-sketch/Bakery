@@ -8,9 +8,14 @@ import AxeBuilder from '@axe-core/playwright'
  */
 const browser = await chromium.launch({ headless: true })
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+  // axe-core/playwright requires a page from an explicit context (browser.newPage()
+  // uses an implicit one and makes analyze() throw). reducedMotion makes Reveal
+  // render at final opacity so axe doesn't sample mid-fade contrast artifacts.
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
+  const page = await context.newPage()
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 60000 })
   await page.locator('#gallery [data-gallery-slide]').first().waitFor({ state: 'attached' })
+  await page.waitForTimeout(500)
 
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
 
