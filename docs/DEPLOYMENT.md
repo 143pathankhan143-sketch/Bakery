@@ -14,7 +14,7 @@ For local development, run `npm ci`, `npm run dev`, and `npm test`. `npm test` r
 
 - [ ] Confirm business name, address, phone, hours and current Google rating with the owner.
 - [ ] Replace sample menu items and add prices only when confirmed by the bakery.
-- [ ] Confirm permission to publish the supplied cake photos. Public gallery versions blur names, personal cake messages and visible old price labels, but permission still needs owner confirmation.
+- [ ] No bakery photos are currently published (the photo gallery was removed). Confirm permission with the owner before adding any photos to the site.
 - [ ] If the owner supplies a custom domain, update canonical/social URLs, `public/sitemap.xml`, and `public/robots.txt` accordingly.
 - [ ] Verify the bulk enquiry copy and WhatsApp number with the owner. The form is an enquiry only; it makes no promise about minimum quantity, discounts, availability or prices.
 - [ ] After deployment, test HTTPS, image loading, PWA install and offline behavior.

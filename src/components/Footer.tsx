@@ -50,11 +50,7 @@ export default function Footer() {
                   About us
                 </a>
               </li>
-              <li>
-                <a className="text-cream/80 hover:text-caramel transition-colors" href="#gallery">
-                  Gallery
-                </a>
-              </li>
+              <li></li>
               <li>
                 <a className="text-cream/80 hover:text-caramel transition-colors" href="#reviews">
                   Reviews
