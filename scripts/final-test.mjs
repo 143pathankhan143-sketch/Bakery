@@ -3,7 +3,9 @@ const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
 const errors = []
 page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)))
-page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
+page.on('console', (m) => {
+  if (m.type() === 'error') errors.push(m.text().slice(0, 200))
+})
 await page.goto('http://localhost:4173/', { waitUntil: 'load', timeout: 60000 })
 await page.waitForTimeout(3000)
 
@@ -14,7 +16,9 @@ const sw = await page.evaluate(async () => {
 })
 console.log('service worker:', sw)
 
-const headings = await page.evaluate(() => [...document.querySelectorAll('h1, h2')].map((h) => h.textContent?.trim()).filter(Boolean))
+const headings = await page.evaluate(() =>
+  [...document.querySelectorAll('h1, h2')].map((h) => h.textContent?.trim()).filter(Boolean),
+)
 console.log('headings:', JSON.stringify(headings))
 
 const seo = await page.evaluate(() => ({
@@ -31,7 +35,9 @@ const og = await page.evaluate(async () => {
 })
 console.log('og image:', og)
 
-await page.evaluate(() => window.scrollTo({ top: document.querySelector('#contact')?.offsetTop ?? 0, behavior: 'instant' }))
+await page.evaluate(() =>
+  window.scrollTo({ top: document.querySelector('#contact')?.offsetTop ?? 0, behavior: 'instant' }),
+)
 await page.waitForTimeout(1500)
 await page.screenshot({ path: '/tmp/shot-final.png' })
 

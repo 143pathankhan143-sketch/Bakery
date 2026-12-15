@@ -39,6 +39,7 @@ export default function ProductsSection() {
           <SectionHeader
             kicker="Fresh daily"
             title="Our Menu"
+            titleId="menu-title"
             subtitle="A sample menu of our classics. The bakery hasn't published confirmed prices yet — everything is confirmed over WhatsApp."
           />
         </Reveal>
@@ -63,7 +64,7 @@ export default function ProductsSection() {
                 }`}
               >
                 {f.label}
-                <span className="opacity-60 text-xs">{counts.get(f.id)}</span>
+                <span className="opacity-80 text-xs">{counts.get(f.id)}</span>
               </button>
             ))}
           </div>
@@ -79,7 +80,7 @@ export default function ProductsSection() {
         </div>
 
         <Reveal delay={0.15}>
-          <p className="mt-10 text-center text-xs text-muted-brown/80 uppercase tracking-[0.18em]">
+          <p className="mt-10 text-center text-xs text-muted-brown uppercase tracking-[0.18em]">
             Sample menu · prices confirmed on WhatsApp
           </p>
         </Reveal>

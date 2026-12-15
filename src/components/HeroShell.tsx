@@ -10,7 +10,11 @@ export default function HeroShell() {
   return (
     <section id="hero" className="relative flex min-h-[100svh] flex-col overflow-hidden">
       {/* backdrop */}
-      <div className="absolute inset-0" aria-hidden="true" style={{ background: 'linear-gradient(to bottom, #FFF4E3 0%, #FAEBD4 42%, #F1DFC2 58%, #F1DFC2 100%)' }} />
+      <div
+        className="absolute inset-0"
+        aria-hidden="true"
+        style={{ background: 'linear-gradient(to bottom, #FFF4E3 0%, #FAEBD4 42%, #F1DFC2 58%, #F1DFC2 100%)' }}
+      />
       <div className="grain z-[2]" aria-hidden="true" />
 
       {/* upper text zone */}
@@ -32,7 +36,8 @@ export default function HeroShell() {
 
           <Reveal delay={0.2} y={28}>
             <p className="mt-4 max-w-xl text-muted-brown text-sm sm:text-lg leading-relaxed">
-              Explore freshly baked favourites and celebration cakes. Message us to ask about the menu, prices and availability.
+              Explore freshly baked favourites and celebration cakes. Message us to ask about the menu, prices and
+              availability.
             </p>
           </Reveal>
 
@@ -64,7 +69,6 @@ export default function HeroShell() {
       </div>
 
       <HeroParallax />
-
     </section>
   )
 }

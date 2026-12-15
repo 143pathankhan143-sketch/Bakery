@@ -35,11 +35,31 @@ export default function Footer() {
           <nav aria-label="Footer">
             <h3 className="text-xs uppercase tracking-[0.25em] text-caramel font-semibold">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><a className="text-cream/80 hover:text-caramel transition-colors" href="#menu">Menu</a></li>
-              <li><a className="text-cream/80 hover:text-caramel transition-colors" href="#offers">Special offers</a></li>
-              <li><a className="text-cream/80 hover:text-caramel transition-colors" href="#about">About us</a></li>
-              <li><a className="text-cream/80 hover:text-caramel transition-colors" href="#gallery">Gallery</a></li>
-              <li><a className="text-cream/80 hover:text-caramel transition-colors" href="#reviews">Reviews</a></li>
+              <li>
+                <a className="text-cream/80 hover:text-caramel transition-colors" href="#menu">
+                  Menu
+                </a>
+              </li>
+              <li>
+                <a className="text-cream/80 hover:text-caramel transition-colors" href="#offers">
+                  Special offers
+                </a>
+              </li>
+              <li>
+                <a className="text-cream/80 hover:text-caramel transition-colors" href="#about">
+                  About us
+                </a>
+              </li>
+              <li>
+                <a className="text-cream/80 hover:text-caramel transition-colors" href="#gallery">
+                  Gallery
+                </a>
+              </li>
+              <li>
+                <a className="text-cream/80 hover:text-caramel transition-colors" href="#reviews">
+                  Reviews
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -62,14 +82,20 @@ export default function Footer() {
               </li>
               <li className="flex gap-3">
                 <MessageCircle size={18} className="mt-0.5 shrink-0 text-caramel" aria-hidden="true" />
-                <a href={waLink} target="_blank" rel="noopener noreferrer" className="hover:text-caramel transition-colors">
+                <a
+                  href={waLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-caramel transition-colors"
+                >
                   WhatsApp us
                 </a>
               </li>
               <li className="flex gap-3">
                 <Clock size={18} className="mt-0.5 shrink-0 text-caramel" aria-hidden="true" />
                 <span>
-                  {BUSINESS.hours.days} · {BUSINESS.hours.openHour} – {BUSINESS.hours.closeHour}<br />
+                  {BUSINESS.hours.days} · {BUSINESS.hours.openHour} – {BUSINESS.hours.closeHour}
+                  <br />
                   <span className="text-xs text-cream/60">{BUSINESS.weeklyHoursApproximate}</span>
                 </span>
               </li>
@@ -91,15 +117,17 @@ export default function Footer() {
               <MapPin size={17} aria-hidden="true" />
               Open in Google Maps
             </a>
-            <p className="mt-4 text-xs text-cream/50">
-              No website, no app — just walk in or tap WhatsApp.
-            </p>
+            <p className="mt-4 text-xs text-cream/50">No website, no app — just walk in or tap WhatsApp.</p>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/60">
-          <p>© {year} {BUSINESS.name}. All rights reserved.</p>
-          <p>{BUSINESS.address.city}, {BUSINESS.address.state}, {BUSINESS.address.country}</p>
+          <p>
+            © {year} {BUSINESS.name}. All rights reserved.
+          </p>
+          <p>
+            {BUSINESS.address.city}, {BUSINESS.address.state}, {BUSINESS.address.country}
+          </p>
         </div>
       </div>
     </footer>

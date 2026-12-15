@@ -18,8 +18,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const reduced = usePrefersReducedMotion()
   const timerRef = useRef<number | undefined>(undefined)
 
-  const finePointer = typeof window !== 'undefined' &&
-    window.matchMedia('(pointer: fine)').matches
+  const finePointer = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches
 
   useEffect(() => {
     return () => {
@@ -56,7 +55,9 @@ export default function ProductCard({ product }: ProductCardProps) {
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       className="card-warm group flex flex-col overflow-hidden h-full will-change-transform"
-      style={{ transition: 'transform 0.45s cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 0.45s ease, border-color 0.3s ease' }}
+      style={{
+        transition: 'transform 0.45s cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 0.45s ease, border-color 0.3s ease',
+      }}
     >
       {/* image */}
       <div className="relative h-48 overflow-hidden bg-light-beige">
@@ -108,7 +109,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </button>
         </div>
 
-        <p className="mt-3 text-[0.68rem] leading-relaxed text-muted-brown/75">
+        <p className="mt-3 text-[0.68rem] leading-relaxed text-muted-brown">
           Sample data — not a real price. Order on WhatsApp to confirm availability.
         </p>
       </div>

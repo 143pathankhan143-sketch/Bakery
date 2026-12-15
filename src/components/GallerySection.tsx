@@ -2,10 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 import Reveal from './Reveal'
+import { lockScroll, unlockScroll } from '../lib/scrollLock'
 
 const PHOTOS = Array.from({ length: 35 }, (_, index) => {
   const number = String(index + 1).padStart(2, '0')
-  return { src: `${import.meta.env.BASE_URL}images/gallery/cake-${number}.jpg`, title: `Custom celebration cake ${number}` }
+  return {
+    src: `${import.meta.env.BASE_URL}images/gallery/cake-${number}.jpg`,
+    title: `Custom celebration cake ${number}`,
+  }
 })
 
 /** Swipeable, snap-to-slide gallery; photos open in the existing accessible lightbox. */
@@ -41,7 +45,7 @@ export default function GallerySection() {
         nearestDistance = distance
       }
     })
-    setCurrentIndex((previous) => previous === nearestIndex ? previous : nearestIndex)
+    setCurrentIndex((previous) => (previous === nearestIndex ? previous : nearestIndex))
   }, [])
 
   useEffect(() => {
@@ -54,11 +58,11 @@ export default function GallerySection() {
       }
     }
     document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
+    lockScroll()
     closeRef.current?.focus()
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      unlockScroll()
       triggerRef.current?.focus()
     }
   }, [selected])
@@ -70,12 +74,18 @@ export default function GallerySection() {
           <SectionHeader
             kicker="Bakery photo gallery"
             title="Made for your celebrations"
+            titleId="gallery-title"
             subtitle="A selection of cake designs from the photos shared with us. Final designs, decoration and availability may vary—please confirm your requirements with the bakery."
           />
         </Reveal>
 
-        <div className="gallery-carousel mt-12" role="region" aria-roledescription="carousel" aria-label="Bakery cake photos">
-          <div className="gallery-controls" aria-label="Gallery controls">
+        <div
+          className="gallery-carousel mt-12"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Bakery cake photos"
+        >
+          <div className="gallery-controls" role="group" aria-label="Gallery controls">
             <button
               type="button"
               className="gallery-arrow"
@@ -86,7 +96,9 @@ export default function GallerySection() {
             >
               <ChevronLeft size={22} aria-hidden="true" />
             </button>
-            <p className="gallery-count" aria-live="polite">{currentIndex + 1} <span>/</span> {PHOTOS.length}</p>
+            <p className="gallery-count" aria-live="polite">
+              {currentIndex + 1} <span>/</span> {PHOTOS.length}
+            </p>
             <button
               type="button"
               className="gallery-arrow"
@@ -105,10 +117,17 @@ export default function GallerySection() {
             className="gallery-rail"
             onScroll={handleRailScroll}
             onKeyDown={(event) => {
-              if (event.key === 'ArrowRight') { event.preventDefault(); scrollToSlide(Math.min(PHOTOS.length - 1, currentIndex + 1)) }
-              if (event.key === 'ArrowLeft') { event.preventDefault(); scrollToSlide(Math.max(0, currentIndex - 1)) }
+              if (event.key === 'ArrowRight') {
+                event.preventDefault()
+                scrollToSlide(Math.min(PHOTOS.length - 1, currentIndex + 1))
+              }
+              if (event.key === 'ArrowLeft') {
+                event.preventDefault()
+                scrollToSlide(Math.max(0, currentIndex - 1))
+              }
             }}
             tabIndex={0}
+            role="group"
             aria-label="Swipe or use arrow keys to browse the photos"
           >
             {PHOTOS.map((photo, index) => (
@@ -116,29 +135,67 @@ export default function GallerySection() {
                 <button
                   type="button"
                   data-gallery-slide
-                  onClick={(event) => { triggerRef.current = event.currentTarget; setSelected(index) }}
+                  onClick={(event) => {
+                    triggerRef.current = event.currentTarget
+                    setSelected(index)
+                  }}
                   aria-label={`Open photo ${index + 1} of ${PHOTOS.length}: ${photo.title}`}
                   aria-current={currentIndex === index ? 'true' : undefined}
                   className="gallery-slide group relative block w-full overflow-hidden rounded-2xl border border-light-beige bg-light-beige shadow-warm"
                 >
-                  <img src={photo.src} alt={photo.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" />
-                  <span className="absolute inset-x-2 bottom-2 rounded-xl bg-dark-chocolate/75 px-3 py-2 text-left text-sm font-semibold text-cream backdrop-blur-sm sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-3">{photo.title}</span>
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    loading={index < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+                  />
+                  <span className="absolute inset-x-2 bottom-2 rounded-xl bg-dark-chocolate/75 px-3 py-2 text-left text-sm font-semibold text-cream backdrop-blur-sm sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-3">
+                    {photo.title}
+                  </span>
                 </button>
               </Reveal>
             ))}
           </div>
-          <p className="gallery-hint mt-4 text-center text-xs text-muted-brown" aria-hidden="true">Swipe or drag to browse · Select a photo to enlarge</p>
+          <p className="gallery-hint mt-4 text-center text-xs text-muted-brown" aria-hidden="true">
+            Swipe or drag to browse · Select a photo to enlarge
+          </p>
         </div>
 
-        <p className="mt-8 text-center text-xs text-muted-brown">Supplied photos are low-resolution; visible names, personal cake messages and old price stamps have been blurred in the website crops. Please confirm photo publication permission before launch.</p>
+        <p className="mt-8 text-center text-xs text-muted-brown">
+          Supplied photos are low-resolution; visible names, personal cake messages and old price stamps have been
+          blurred in the website crops. Please confirm photo publication permission before launch.
+        </p>
       </div>
 
       {selected !== null && (
-        <div role="dialog" aria-modal="true" aria-label={PHOTOS[selected]?.title} className="fixed inset-0 z-[95] flex items-center justify-center bg-dark-chocolate/85 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null) }}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={PHOTOS[selected]?.title}
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-dark-chocolate/85 p-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelected(null)
+          }}
+        >
           <figure className="relative max-h-full w-full max-w-3xl">
-            <img src={PHOTOS[selected]?.src} alt={PHOTOS[selected]?.title} className="mx-auto max-h-[78vh] w-auto max-w-full rounded-2xl object-contain shadow-warm" />
-            <figcaption className="mt-3 text-center font-display text-lg text-cream">{PHOTOS[selected]?.title}</figcaption>
-            <button ref={closeRef} type="button" onClick={() => setSelected(null)} aria-label="Close gallery" className="absolute -right-1 -top-1 grid h-11 w-11 place-items-center rounded-full bg-soft-white text-chocolate shadow-warm hover:bg-caramel sm:-right-4 sm:-top-4"><X size={20} aria-hidden="true" /></button>
+            <img
+              src={PHOTOS[selected]?.src}
+              alt={PHOTOS[selected]?.title}
+              className="mx-auto max-h-[78vh] w-auto max-w-full rounded-2xl object-contain shadow-warm"
+            />
+            <figcaption className="mt-3 text-center font-display text-lg text-cream">
+              {PHOTOS[selected]?.title}
+            </figcaption>
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setSelected(null)}
+              aria-label="Close gallery"
+              className="absolute -right-1 -top-1 grid h-11 w-11 place-items-center rounded-full bg-soft-white text-chocolate shadow-warm hover:bg-caramel sm:-right-4 sm:-top-4"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
           </figure>
         </div>
       )}

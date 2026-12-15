@@ -2,22 +2,23 @@ import { useEffect, useRef } from 'react'
 import { ShoppingBag, Plus, Minus, Trash2, X, MessageCircle, Clock } from 'lucide-react'
 import { useCart } from '../hooks/useCart'
 import { formatINR } from '../lib/format'
+import { lockScroll, unlockScroll } from '../lib/scrollLock'
 import { BUSINESS } from '../data/business'
 
 export default function CartDrawer() {
   const { details, count, total, totalKnown, orderLink, open, setOpen, setQty, removeItem, clear } = useCart()
   const closeRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
 
-  // lock scroll while open; Escape closes; focus the close button
+  // lock scroll while open; Escape closes; focus the close button; restore focus on close
   useEffect(() => {
     if (!open) return
+    triggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
       if (e.key === 'Tab') {
         // basic focus trap within drawer
-        const focusable = document.querySelectorAll<HTMLElement>(
-          '[role="dialog"] button, [role="dialog"] a[href]',
-        )
+        const focusable = document.querySelectorAll<HTMLElement>('[role="dialog"] button, [role="dialog"] a[href]')
         const list = Array.from(focusable)
         if (list.length === 0) return
         const first = list[0]!
@@ -32,19 +33,19 @@ export default function CartDrawer() {
       }
     }
     document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
+    lockScroll()
     window.setTimeout(() => closeRef.current?.focus(), 120)
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      unlockScroll()
+      // Return focus to the element that opened the drawer (e.g. the navbar cart button).
+      const trigger = triggerRef.current
+      if (trigger && document.contains(trigger)) trigger.focus()
     }
   }, [open, setOpen])
 
   return (
-    <div
-      aria-hidden={!open}
-      className={`fixed inset-0 z-[90] ${open ? '' : 'pointer-events-none'}`}
-    >
+    <div aria-hidden={!open} inert={!open} className={`fixed inset-0 z-[90] ${open ? '' : 'pointer-events-none'}`}>
       {/* backdrop */}
       <button
         type="button"
@@ -96,7 +97,14 @@ export default function CartDrawer() {
               <p className="text-sm text-muted-brown max-w-[16rem] leading-relaxed">
                 Add a loaf, a cake or a puff from the menu — everything is confirmed on WhatsApp.
               </p>
-              <button type="button" onClick={() => { setOpen(false); window.location.hash = '#menu' }} className="btn btn-outline !py-2.5 text-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false)
+                  window.location.hash = '#menu'
+                }}
+                className="btn btn-outline !py-2.5 text-sm"
+              >
                 Browse the menu
               </button>
             </div>
@@ -126,7 +134,10 @@ export default function CartDrawer() {
                         >
                           <Minus size={15} aria-hidden="true" />
                         </button>
-                        <span className="min-w-8 text-center text-sm font-bold tabular-nums" aria-label={`${qty} in cart`}>
+                        <span
+                          className="min-w-8 text-center text-sm font-bold tabular-nums"
+                          aria-label={`${qty} in cart`}
+                        >
                           {qty}
                         </span>
                         <button
@@ -165,7 +176,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={() => orderLink && window.open(orderLink, '_blank', 'noopener')}
-                  className="inline-flex items-center gap-1.5 font-semibold text-bakery-orange hover:underline"
+                  className="inline-flex items-center gap-1.5 font-semibold text-bakery-orange-ink hover:underline"
                 >
                   <MessageCircle size={16} aria-hidden="true" />
                   Price on WhatsApp
@@ -179,12 +190,7 @@ export default function CartDrawer() {
             )}
             <div className="mt-4 flex flex-col gap-2.5">
               {orderLink && (
-                <a
-                  href={orderLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-accent w-full !py-3.5"
-                >
+                <a href={orderLink} target="_blank" rel="noopener noreferrer" className="btn btn-accent w-full !py-3.5">
                   <MessageCircle size={18} aria-hidden="true" />
                   Order on WhatsApp
                 </a>

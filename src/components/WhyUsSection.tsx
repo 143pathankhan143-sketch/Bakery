@@ -36,6 +36,7 @@ export default function WhyUsSection() {
           <SectionHeader
             kicker="Why choose us"
             title="Simple reasons we keep coming here"
+            titleId="why-us-title"
             subtitle="Based on what's actually true about Bangalore Iyengar Bakery — options, hours, location."
           />
         </Reveal>
@@ -55,7 +56,7 @@ export default function WhyUsSection() {
         </div>
 
         <Reveal delay={0.3}>
-          <p className="mt-10 text-center text-[0.72rem] uppercase tracking-[0.2em] text-muted-brown/70">
+          <p className="mt-10 text-center text-[0.72rem] uppercase tracking-[0.2em] text-muted-brown">
             Sample categories — final menu may vary. No unsupported quality claims.
           </p>
         </Reveal>

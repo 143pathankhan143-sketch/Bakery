@@ -1,12 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { CartItem, Product } from '../types'
 import { PRODUCTS, getProductById } from '../data/products'
 import { orderWhatsAppLink } from '../lib/whatsapp'
@@ -121,9 +113,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const orderLink = useMemo(() => {
     if (details.length === 0) return null
-    return orderWhatsAppLink(
-      details.map((d) => ({ name: d.product.name, qty: d.qty, price: d.product.price })),
-    )
+    return orderWhatsAppLink(details.map((d) => ({ name: d.product.name, qty: d.qty, price: d.product.price })))
   }, [details])
 
   const value = useMemo<CartContextValue>(

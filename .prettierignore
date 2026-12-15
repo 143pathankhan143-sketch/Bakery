@@ -1,0 +1,9 @@
+dist/
+dist-base-test/
+node_modules/
+package-lock.json
+public/
+docs/
+*.md
+*.html
+src/styles/
