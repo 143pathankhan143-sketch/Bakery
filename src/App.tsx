@@ -11,7 +11,6 @@ import OffersSection from './components/OffersSection'
 import AboutSection from './components/AboutSection'
 import WhyUsSection from './components/WhyUsSection'
 import ReviewsSection from './components/ReviewsSection'
-import GallerySection from './components/GallerySection'
 import LocationSection from './components/LocationSection'
 import ContactSection from './components/ContactSection'
 import CartDrawer from './components/CartDrawer'
@@ -32,7 +31,6 @@ export default function App() {
           <AboutSection />
           <WhyUsSection />
           <ReviewsSection />
-          <GallerySection />
           <LocationSection />
           <ContactSection />
         </main>

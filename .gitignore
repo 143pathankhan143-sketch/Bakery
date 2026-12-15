@@ -28,8 +28,7 @@ Thumbs.db
 # Vite
 *.local
 
-# Raw media stays out of the repo: gallery crops live in public/images/gallery,
-# source photos are passed to scripts/process-gallery.sh from photos-raw/.
+# Raw media stays out of the repo (site photos live in public/images/).
 /IMG_*.jpg
 /*.mp4
 /video-review/

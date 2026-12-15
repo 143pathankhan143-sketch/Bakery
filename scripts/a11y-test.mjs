@@ -14,7 +14,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
   const page = await context.newPage()
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 60000 })
-  await page.locator('#gallery [data-gallery-slide]').first().waitFor({ state: 'attached' })
+  await page.locator('#menu article').first().waitFor({ state: 'attached' })
   await page.waitForTimeout(500)
 
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()

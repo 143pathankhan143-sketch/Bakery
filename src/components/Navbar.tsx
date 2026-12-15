@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { label: 'Offers', href: '#offers' },
   { label: 'Why Us', href: '#why-us' },
   { label: 'Reviews', href: '#reviews' },
-  { label: 'Gallery', href: '#gallery' },
   { label: 'Visit', href: '#location' },
   { label: 'Contact', href: '#contact' },
 ]
